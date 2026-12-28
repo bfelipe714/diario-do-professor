@@ -46,7 +46,7 @@ function desenharGrade() {
       return `<td><button class="c${s}" data-aluno="${esc(a.id)}" data-d="${d}" aria-label="${esc(a.nome)}, dia ${d}">${s}</button></td>`;
     }).join('');
     presencas += n.P; total += n.P + n.F + n.J;
-    return `<tr><th>${esc(a.chamada)}. ${esc(a.nome)}${a.status === 'Transferido' ? ' (transf.)' : ''}</th>${celulas}<td>${n.P}</td><td>${n.F}</td><td>${n.J}</td></tr>`;
+    return `<tr><th>${a.chamada ? esc(a.chamada) + '. ' : ''}${esc(a.nome)}${a.status === 'Transferido' ? ' (transf.)' : ''}</th>${celulas}<td>${n.P}</td><td>${n.F}</td><td>${n.J}</td></tr>`;
   }).join('');
   $('#folha').innerHTML = `<h1>Frequência ${mes.split('-').reverse().join('/')}</h1>
     <p>${esc(ativo.escola)} ${ativo.turma ? '| ' + esc(ativo.turma) + ' | ' + esc(ativo.professor) : ''}</p>${barra('')}

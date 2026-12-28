@@ -19,6 +19,8 @@ header{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;p
 header .mid{flex:1;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center}
 .grp{display:flex;gap:4px;align-items:center}
 #escola{font-weight:700}
+header button:not(.on){color:var(--tx)}
+header button.on{background:var(--s);border-color:var(--s);color:#000}
 #status{font-size:13px}
 main{display:flex;justify-content:center;padding:20px 8px}
 #folha{background:#fff;border:1px solid var(--ln);box-shadow:0 8px 24px #0f172a26;font-family:"Century Gothic","Trebuchet MS",sans-serif;width:176mm;min-height:250mm;padding:12mm}
@@ -29,7 +31,7 @@ main{display:flex;justify-content:center;padding:20px 8px}
 aside{position:fixed;top:0;bottom:0;width:min(360px,88vw);z-index:4;background:#fff;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;visibility:hidden;transition:transform .2s,visibility .2s}
 #esq{left:0;transform:translateX(-100%)}
 #dir{right:0;transform:translateX(100%)}
-aside.aberta{transform:none;visibility:visible;box-shadow:0 0 32px #0005}
+#esq.aberta,#dir.aberta{transform:none;visibility:visible;box-shadow:0 0 32px #0005}
 aside h2{font-size:18px;color:var(--p)}
 aside h3{font-size:15px;margin-top:12px}
 aside button{text-align:left}
