@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planos de aula</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B5373">
+<style>
+:root{--t:#0B5373;--s:#82BDDC;--ln:#cbd5e1;--tx:#1e293b;--mu:#64748b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{height:100%}
+body{font:15px "Segoe UI",system-ui,Roboto,sans-serif;color:var(--tx);background:#eef2f6;display:flex;flex-direction:column;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:42px;padding:0 14px;border:1px solid var(--ln);background:#fff;border-radius:8px;font-weight:600}
+button:hover{background:#f1f5f9}button:disabled{opacity:.35;cursor:default}
+button.pri{background:var(--t);border-color:var(--t);color:#fff}button.pri:hover{background:#083e56}
+button.red{color:#dc2626;border-color:#fecaca}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:#fff}
+textarea{resize:vertical;line-height:1.4}
+:focus-visible{outline:3px solid #38bdf8;outline-offset:1px}
+#tabs{display:none;gap:8px;padding:8px 12px;background:var(--t)}
+#tabs button{flex:1;background:rgba(255,255,255,.15);border:0;color:#fff}
+#tabs button.on{background:#fff;color:var(--t)}
+#app{flex:1;min-height:0;display:flex}
+#panel{width:400px;flex:none;min-height:0;overflow:hidden;display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--ln)}
+.ph,.bar{flex:none}
+.ph{background:var(--t);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px}
+#saved{font-size:12px;font-weight:600;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;background:#f8fafc;border-bottom:1px solid #e2e8f0;align-items:center}
+.bar select{flex:1;min-width:140px}
+.seg{display:flex;background:#e2e8f0;border-radius:8px;padding:2px}
+.seg button{border:0;background:none;min-height:38px}.seg button.on{background:#fff;color:var(--t)}
+#form{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;gap:10px}
+details{flex:none;border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+summary{padding:12px 14px;background:#f1f5f9;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;list-style:none;min-height:46px;align-items:center}
+summary::-webkit-details-marker{display:none}
+.sb{padding:12px;display:flex;flex-direction:column;gap:10px}
+.bd2{font-size:12px;font-weight:600;color:var(--mu)}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px}
+label.f small{font-weight:400;color:var(--mu)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--ln);border-radius:999px;font-size:14px;cursor:pointer;user-select:none;background:#fff;font-weight:500}
+.chip input{display:none}.chip.on{background:var(--t);color:#fff;border-color:var(--t)}
+.add{display:grid;grid-template-columns:1fr 84px auto;gap:8px}
+.st{border:1px solid #bae6fd;background:#f0f9ff;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.sr{display:flex;align-items:center;gap:6px}
+.bd{background:var(--t);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px}
+.stt{flex:1;font-weight:700;font-size:13px;line-height:1.3}
+.grip{cursor:grab;touch-action:none;font-size:22px;line-height:1;padding:10px 6px;color:var(--mu);user-select:none}
+.st.drag{opacity:.6;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.sr button{min-height:40px;min-width:40px;padding:0}
+.sf{display:grid;grid-template-columns:80px 1fr;gap:6px}
+.seg2{display:flex;background:#e2e8f0;border-radius:8px;padding:2px}
+.seg2 button{flex:1;border:0;background:none;min-height:40px}.seg2 button.on{background:#fff;color:var(--t)}
+.add2{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+.hdet{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1}
+.hc{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;padding:4px 0}
+.hc input{width:20px;height:20px;flex:none;margin-top:1px}
+.hnote{font-size:12px;color:var(--mu);font-weight:600}
+.bkr{display:flex;gap:8px;flex-wrap:wrap}.bkr button{min-height:38px;font-size:13px}
+.bkl{flex-direction:column;gap:8px;border:1px solid var(--ln);border-radius:8px;padding:8px;background:#f8fafc}
+.bit{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto}
+.bi{display:flex;gap:6px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px}
+.bi>div{flex:1;font-size:13px;line-height:1.35}.bi small{display:block;color:var(--mu)}
+.bi button{min-height:38px;padding:0 10px;font-size:13px}
+.empty{padding:12px;border:1px dashed var(--ln);border-radius:8px;text-align:center;color:var(--mu);font-size:13px}
+#sum{font-size:13px;font-weight:600;color:#15803d}#sum.w{color:#b45309}
+#stage{flex:1;min-width:0;min-height:0;overflow:auto;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px;background:#cbd5e1}
+#warn{font-size:13px;background:#fff;padding:6px 14px;border-radius:999px;display:none}
+#warn.on{display:block}#warn.bad{background:#fee2e2;color:#991b1b}
+#sheet{flex:none;background:#fff;color:#000;font-family:"Century Gothic","Trebuchet MS","Segoe UI",Arial,sans-serif;box-shadow:0 12px 32px rgba(15,23,42,.25);display:flex;flex-direction:column;gap:.6em;overflow:hidden;font-size:calc(var(--k,1)*9.5pt);line-height:1.35}
+#sheet.p-b5{width:176mm;height:250mm;padding:9mm 10mm}
+#sheet.p-a4{width:210mm;height:297mm;padding:11mm 13mm;font-size:calc(var(--k,1)*10.5pt)}
+.bx{border:1.5px solid #000;border-radius:6px;overflow:hidden;flex:none}
+.bx.g{flex:1 0 auto}
+.bn{background:var(--t);color:#fff;text-align:center;font-weight:700;font-size:1.5em;padding:.2em;border-bottom:1.5px solid #000}
+.bh{background:var(--s);border-bottom:1.5px solid #000;font-weight:700;padding:.2em .6em}
+.bc{padding:.35em .7em}
+.ml{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap;line-height:1.6}
+.tc{display:flex;gap:.6em;flex:none}.tc>.bx{flex:1}
+.ln{border-bottom:1px solid #8c8c8c;height:1.7em}
+.ft{white-space:pre-wrap}
+.mr{margin-bottom:.25em;padding-left:1.5em;text-indent:-1.5em}
+.nt{margin-top:.4em;padding-top:.3em;border-top:1px dashed #999}
+@media(max-width:1100px){
+#tabs{display:flex}#panel{width:100%;border:0}
+body[data-v=edit] #stage,body[data-v=sheet] #panel{display:none}
+}
+@media print{
+#panel,#tabs,#warn{display:none!important}
+html,body,#app,#stage{display:block!important;height:auto!important;overflow:visible!important;padding:0!important;background:#fff!important}
+#sheet{box-shadow:none!important;margin:0!important}
+}
+</style>
+</head>
+<body data-v="edit">
+<nav id="tabs"><button data-v="edit" class="on">Editar</button><button data-v="sheet">Ver folha</button><button class="pri" id="bPrint2">Imprimir / PDF</button></nav>
+<div id="app">
+<aside id="panel">
+<div class="ph"><a id="voltar" href="index.html" style="color:#fff">‹ Diário</a><span>Planos de aula</span><span id="saved">✓ Salvo</span></div>
+<div class="bar"><select id="planSel" aria-label="Plano salvo"></select><button id="bNew">Novo</button><button id="bDup">Duplicar</button><button class="red" id="bDel">Excluir</button></div>
+<div class="bar">
+<div class="seg"><button data-p="b5">B5</button><button data-p="a4">A4</button></div>
+<button id="bDoc">Word</button><button id="bExp">Exportar</button><button id="bImp">Importar</button><input type="file" id="fImp" accept=".json" hidden>
+<button class="pri" id="bPrint" style="margin-left:auto">Imprimir / PDF</button>
+</div>
+<div class="bar"><span class="bd2">Limpar</span><select id="clrSel" aria-label="Seção a limpar"><option value="ident">Identificação</option><option value="meto">Metodologia</option><option value="obj">Objetivos e conteúdos</option><option value="rec">Recursos, avaliação e referências</option><option value="all">Documento inteiro</option></select><button class="red" id="bClr">LIMPAR</button></div>
+<div id="form">
+<details><summary>1. Identificação</summary><div class="sb">
+<label class="f">Título do plano <small>(só para você achar na lista)</small><input type="text" data-k="title" placeholder="Ex: Fábulas — 5º ano C"></label>
+<label class="f">Situação<select data-k="status"><option>Planejado</option><option>Executado</option><option>Parcial</option><option>Replanejar</option></select></label>
+<label class="f">Escola<input type="text" data-k="escola"></label>
+<div class="r2"><label class="f">Professor(a)<input type="text" data-k="professor"></label>
+<label class="f">Bimestre <small>(opcional)</small><select data-k="bimestre"><option value=""></option><option>1º bimestre</option><option>2º bimestre</option><option>3º bimestre</option><option>4º bimestre</option></select></label></div>
+<div class="f"><span class="bd2">Série / Turma</span><div class="chips" id="turmas"></div></div>
+<label class="f"><input type="text" data-k="turmaExtra" placeholder="Outra turma (opcional)"></label>
+<div class="r2"><label class="f">Data<input type="date" data-k="data"></label>
+<label class="f">Duração <small>(minutos)</small><input type="number" min="0" data-k="duracao" placeholder="100"></label></div>
+<div class="f"><span class="bd2">Disciplinas</span><div class="chips" id="discs"></div></div>
+</div></details>
+<details><summary><span>2. Metodologia</span><span class="bd2" id="cnt">0 etapas</span></summary><div class="sb">
+<label class="f">Carregar modelo de sequência<select id="model"><option value="">Escolher modelo…</option></select></label>
+<div class="f"><span class="bd2">Adicionar etapa</span>
+<div class="add"><select id="selP"></select><input type="number" min="0" id="addMin" placeholder="min"><button class="pri" id="bAdd">+ Adicionar</button></div>
+<input type="text" id="custom" placeholder="Nome da prática (ela fica salva em “Minhas práticas”)" style="display:none"></div>
+<div id="steps" style="display:flex;flex-direction:column;gap:8px"></div>
+<div id="sum"></div>
+<label class="f">Encaminhamentos adicionais <small>(opcional)</small><textarea rows="2" data-k="nota"></textarea></label>
+</div></details>
+<details><summary>3. Objetivos e conteúdos</summary><div class="sb">
+<div id="hab"></div>
+<label class="f">Objetivos<textarea rows="3" data-k="objetivos" placeholder="Vazio = 4 linhas em branco"></textarea></label>
+<div class="bk" data-b="objetivos"></div>
+<label class="f">Conteúdos<textarea rows="3" data-k="conteudos" placeholder="Vazio = 4 linhas em branco"></textarea></label>
+<div class="bk" data-b="conteudos"></div>
+
+</div></details>
+<details><summary>4. Recursos, avaliação e referências</summary><div class="sb">
+<div class="f"><span class="bd2">Recursos</span><div class="chips">
+<button class="chip" data-add="recursos" data-v="Quadro e pincel">+ Quadro</button><button class="chip" data-add="recursos" data-v="Livro didático">+ Livro</button><button class="chip" data-add="recursos" data-v="Atividade impressa">+ Atividade impressa</button><button class="chip" data-add="recursos" data-v="Caderno do aluno">+ Caderno</button><button class="chip" data-add="recursos" data-v="Material dourado / manipulável">+ Material concreto</button><button class="chip" data-add="recursos" data-v="TV / Projetor">+ TV/Projetor</button></div>
+<textarea rows="2" data-k="recursos"></textarea></div>
+<div class="f"><span class="bd2">Avaliação</span><div class="chips">
+<button class="chip" data-add="avaliacao" data-v="Participação e interesse nas atividades propostas.">+ Participação</button><button class="chip" data-add="avaliacao" data-v="Resolução correta das atividades escritas e orais.">+ Atividades</button><button class="chip" data-add="avaliacao" data-v="Observação contínua e registros no caderno.">+ Observação</button></div>
+<textarea rows="2" data-k="avaliacao"></textarea></div>
+<div class="f"><span class="bd2">Referências</span><div class="chips" id="refChips"></div>
+<textarea rows="2" data-k="referencias" placeholder="Toque nas opções acima ou escreva"></textarea>
+<div class="add2"><input type="text" id="refNew" placeholder="Outra referência (fica salva como opção)"><button id="refBold" title="Negrito no trecho selecionado" style="font-weight:800">N</button><button id="refAdd">+ Adicionar</button></div>
+<div class="hnote">Título da obra em negrito: selecione o trecho e toque em N. Ele fica marcado com ** no campo e em negrito na folha.</div></div>
+</div></details>
+<details><summary>Configurações</summary><div class="sb">
+<label class="f">Turmas disponíveis <small>(separe por vírgula)</small><input type="text" data-c="turmas"></label>
+<label class="f">Disciplinas disponíveis <small>(separe por vírgula)</small><input type="text" data-c="disciplinas"></label>
+<button class="red" id="bClrCustom">Apagar “Minhas práticas”</button>
+</div></details>
+</div>
+</aside>
+<main id="stage"><div id="warn"></div><article id="sheet"></article></main>
+</div>
+<script src="storage.js"></script>
+<script src="pca.js"></script>
+<script>
+(async()=>{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='plano_aula_v3';
+const PR=[
+['Acolhida e ativação',['Momento de acolhida','Ativação de conhecimentos prévios / Sondagem inicial','Roda de conversa e levantamento de hipóteses']],
+['Desenvolvimento',['Aula expositiva dialogada','Instrução explícita com modelagem docente (Eu faço)','Leitura compartilhada / Leitura em voz alta','Leitura individual e interpretação textual','Uso de material concreto / Manipulável']],
+['Prática e atividades',['Prática guiada com mediação (Nós fazemos)','Prática independente (Vocês fazem)','Atividade em duplas ou pequenos grupos','Resolução de situações-problema (foco SAEB/SPAECE)','Jogos pedagógicos e atividades lúdicas','Produção textual (planejamento, escrita e revisão)','Atividade diferenciada / Recomposição da aprendizagem']],
+['Fechamento',['Correção comentada coletiva e feedback imediato','Sistematização no quadro e registro no caderno','Sistematização e fechamento da aula']]];
+const MODELS={
+'Matemática (100 min)':[['Momento de acolhida',5],['Ativação de conhecimentos prévios / Sondagem inicial',10],['Instrução explícita com modelagem docente (Eu faço)',15],['Prática guiada com mediação (Nós fazemos)',20],['Prática independente (Vocês fazem)',30],['Correção comentada coletiva e feedback imediato',15],['Sistematização e fechamento da aula',5]],
+'Português (100 min)':[['Momento de acolhida',5],['Ativação de conhecimentos prévios / Sondagem inicial',10],['Leitura compartilhada / Leitura em voz alta',20],['Prática guiada com mediação (Nós fazemos)',15],['Produção textual (planejamento, escrita e revisão)',35],['Correção comentada coletiva e feedback imediato',15]]};
+// Dados da turma ativa e dos cadastros do Diário
+const [geral,turmasCad,discCad,salvo,antigo,planosSalvos]=await Promise.all([
+ storageAdapter.get('config','geral'),storageAdapter.getAll('turmas'),storageAdapter.getAll('disciplinas'),
+ storageAdapter.get('config','planos'),storageAdapter.get('bancos','gerador-antigo'),storageAdapter.getAll('planosAula')]);
+const tAtiva=turmasCad.find(t=>t.id===geral?.turmaId)||turmasCad[0];
+const padrao={escola:(tAtiva&&(await storageAdapter.get('escolas',tAtiva.escolaId))?.nome)||'',
+ professor:(tAtiva&&(await storageAdapter.get('professores',tAtiva.professorId))?.nome)||''};
+const blank=(o={})=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),title:'',status:'Planejado',escola:o.escola??padrao.escola,professor:o.professor??padrao.professor,bimestre:'',turmas:[],turmaExtra:'',data:'',duracao:'',disciplinas:[],objetivos:'',conteudos:'',habilidades:'',recursos:'',avaliacao:'',referencias:'',nota:'',paper:o.paper||'b5',steps:[]});
+let db,P,timer;
+db=salvo&&{cfg:salvo.cfg,cur:salvo.cur,plans:{}};
+if(!db&&planosSalvos.length)db={cfg:{custom:[]},plans:{},cur:''};
+if(!db)db={cfg:{turmas:'',disciplinas:'Português, Matemática, História, Geografia',custom:[]},plans:{},cur:''};
+db.cfg.custom=db.cfg.custom||[];db.cfg.bank=db.cfg.bank||{};['objetivos','conteudos'].forEach(k=>db.cfg.bank[k]=db.cfg.bank[k]||[]);
+planosSalvos.forEach(p=>db.plans[p.id]={...blank(),...p});
+const juntar=a=>[...new Set(a.filter(Boolean))].join(', ');
+db.cfg.turmas=juntar([...turmasCad.map(t=>`${t.serie} ${t.turma}`),...(db.cfg.turmas||'').split(',').map(x=>x.trim())])||'5º ano';
+db.cfg.disciplinas=juntar([...discCad.map(d=>d.nome),...(db.cfg.disciplinas||'Português, Matemática, História, Geografia').split(',').map(x=>x.trim())]);
+// Bancos vindos da importação do gerador antigo
+if(antigo){
+ (antigo.custom||[]).forEach(c=>{if(!db.cfg.custom.includes(c))db.cfg.custom.push(c)});
+ ['objetivos','conteudos'].forEach(k=>(antigo.bank?.[k]||[]).forEach(b=>{if(!db.cfg.bank[k].some(o=>o.t===b.t))db.cfg.bank[k].push({t:b.t,d:b.d||[]})}));
+ (antigo.refs||[]).forEach(r=>{db.cfg.refs=db.cfg.refs||[];if(!db.cfg.refs.some(o=>o.t===r.t))db.cfg.refs.push(r)});
+}
+const REFS0=[{n:'BNCC',t:'BRASIL. Ministério da Educação. **Base Nacional Comum Curricular (BNCC)**. Brasília: MEC, 2018.'},{n:'BNCC Computação',t:'BRASIL. Ministério da Educação. **Computação na Educação Básica: complemento à BNCC**. Brasília: CNE, 2022.'},{n:'PCA',t:'ITAPIPOCA. Secretaria de Educação. **Proposta Curricular de Aprendizagem (PCA) 2026**. Itapipoca: SME, 2026.'},{n:'DCRC',t:'CEARÁ. Secretaria da Educação. **Documento Curricular Referencial do Ceará: Educação Infantil e Ensino Fundamental**. Fortaleza: SEDUC, 2019.'},{n:'PNLD',t:'BRASIL. Ministério da Educação. **Programa Nacional do Livro e do Material Didático (PNLD)**: livro didático adotado.'}];
+db.cfg.refs=db.cfg.refs||[];
+REFS0.forEach(r=>{const o=db.cfg.refs.find(x=>x.n===r.n&&!x.c);if(o)o.t=r.t;else if(!db.cfg.refs.some(x=>x.n===r.n))db.cfg.refs.push({...r})});
+if(!Object.keys(db.plans).length){const b=blank();db.plans[b.id]=b;db.cur=b.id}
+if(!db.plans[db.cur])db.cur=Object.keys(db.plans)[0];
+P=db.plans[db.cur];
+
+const list=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
+const fmt=d=>d?d.split('-').reverse().join('/'):'';
+const label=p=>p.title||[fmt(p.data),p.disciplinas.join('/')].filter(Boolean).join(' · ')||'Plano sem título';
+let ids=new Set(planosSalvos.map(p=>p.id)),fila=Promise.resolve(),pendente=false;
+function gravar(){
+ clearTimeout(timer);pendente=false;
+ return fila=fila.then(async()=>{
+  for(const p of Object.values(db.plans))await storageAdapter.put('planosAula',p);
+  for(const id of ids)if(!db.plans[id])await storageAdapter.delete('planosAula',id);
+  ids=new Set(Object.keys(db.plans));
+  await storageAdapter.put('config',{id:'planos',cfg:db.cfg,cur:db.cur});
+  if(antigo)await storageAdapter.delete('bancos','gerador-antigo');
+  $('#saved').textContent='✓ Salvo';
+ }).catch(x=>{console.error(x);$('#saved').textContent='⚠ Não salvou'});
+}
+function save(){clearTimeout(timer);pendente=true;$('#saved').textContent='Salvando…';timer=setTimeout(gravar,250)}
+$('#voltar').onclick=async ev=>{ev.preventDefault();await gravar();location.href='index.html'};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&pendente)gravar()});
+
+function chips(sel,items,key){
+ const box=$(sel);box.innerHTML='';
+ list(items).forEach(v=>{
+  const l=document.createElement('label'),c=document.createElement('input');
+  c.type='checkbox';c.checked=P[key].includes(v);l.className='chip'+(c.checked?' on':'');
+  c.onchange=()=>{P[key]=c.checked?[...P[key],v]:P[key].filter(x=>x!==v);l.classList.toggle('on',c.checked);upd();if(key==='disciplinas'&&$('#hU'))hRefresh()};
+  l.append(c,v);box.append(l)});
+}
+function practSel(){
+ const s=$('#selP'),old=s.value;
+ s.innerHTML=PR.map(([g,a])=>`<optgroup label="${e(g)}">${a.map(t=>`<option>${e(t)}</option>`).join('')}</optgroup>`).join('')
+ +(db.cfg.custom.length?`<optgroup label="Minhas práticas">${db.cfg.custom.map(t=>`<option>${e(t)}</option>`).join('')}</optgroup>`:'')
+ +'<option value="__c">Outra prática (digitar)…</option>';
+ if(old)s.value=old;
+ if(s.value!==old)s.selectedIndex=0;
+ $('#custom').style.display=s.value==='__c'?'block':'none';
+}
+function steps(){
+ $('#steps').innerHTML=P.steps.map((s,i)=>`<div class="st" data-oi="${i}"><div class="sr"><span class="grip" title="Arraste para reordenar" aria-label="Arrastar etapa">⠿</span><b class="bd">${i+1}º</b><span class="stt">${e(s.t)}</span>
+<button data-a="up" data-i="${i}" ${i?'':'disabled'} aria-label="Subir">↑</button><button data-a="dn" data-i="${i}" ${i<P.steps.length-1?'':'disabled'} aria-label="Descer">↓</button><button class="red" data-a="rm" data-i="${i}" aria-label="Remover">×</button></div>
+<div class="sf"><input type="number" min="0" placeholder="min" value="${e(s.d)}" data-si="${i}" data-sf="d"><input type="text" placeholder="Descrição opcional da atividade…" value="${e(s.x)}" data-si="${i}" data-sf="x"></div></div>`).join('')
+ ||'<div class="empty">Nenhuma etapa ainda. Adicione práticas acima ou carregue um modelo.</div>';
+ $('#cnt').textContent=P.steps.length===1?'1 etapa':P.steps.length+' etapas';
+}
+function planSel(){
+ $('#planSel').innerHTML=Object.values(db.plans).map(p=>`<option value="${p.id}" ${p.id===P.id?'selected':''}>${e(label(p))}</option>`).join('');
+}
+function fill(){
+ $$('[data-k]').forEach(i=>i.value=P[i.dataset.k]??'');
+ $$('[data-c]').forEach(i=>i.value=db.cfg[i.dataset.c]);
+ chips('#turmas',db.cfg.turmas,'turmas');chips('#discs',db.cfg.disciplinas,'disciplinas');
+ $('#model').innerHTML='<option value="">Escolher modelo…</option>'+Object.keys(MODELS).map(m=>`<option>${e(m)}</option>`).join('');
+ banks();habUI();refChips();practSel();steps();planSel();upd();
+}
+
+const rich=t=>e(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\b((?:CE)?EF\d{2}[A-Z]{2}\d{2})\b/g,'<b>$1</b>');
+function lines(t,n){t=(t||'').trim();return t?`<div class="ft">${rich(t)}</div>`:'<div class="ln"></div>'.repeat(n)}
+const box=(t,c,x='')=>`<section class="bx ${x}"><div class="bh">${t}</div><div class="bc">${c}</div></section>`;
+const marks=(all,sel,extra)=>[...list(all).map(v=>({v,c:sel.includes(v)})),...(extra?[{v:extra,c:1}]:[])];
+function sheet(){
+ const sh=$('#sheet');sh.className='p-'+P.paper;
+ const tur=marks(db.cfg.turmas,P.turmas,P.turmaExtra.trim()).map(m=>`(${m.c?'X':' '}) ${e(m.v)}`).join('; ');
+ const dis=marks(db.cfg.disciplinas,P.disciplinas).map(m=>`${e(m.v)} (${m.c?'X':' '})`).join('; ');
+ const dt=P.data?fmt(P.data):'____/____/'+new Date().getFullYear();
+ const mt=P.steps.map((s,i)=>`<div class="mr"><b>${i+1}. ${e(s.t)}</b>${s.d?` [${e(s.d)} min]`:''}${s.x?`: ${e(s.x)}`:''}</div>`).join('')
+  +(P.nota.trim()?`<div class="nt"><b>Encaminhamentos adicionais:</b> <span class="ft">${e(P.nota.trim())}</span></div>`:'')
+  ||'<div class="ln"></div>'.repeat(8);
+ sh.innerHTML=`<header class="bx"><div class="bn">PLANO DE AULA</div><div class="bc">
+<div class="ml"><span><b>Escola:</b> ${e(P.escola)||'__________________'}</span><span><b>Professor(a):</b> ${e(P.professor)||'__________________'}</span></div>
+<div class="ml"><span><b>Série/Turma:</b> ${tur}</span>${P.bimestre?`<span><b>Bimestre:</b> ${e(P.bimestre)}</span>`:''}</div>
+<div class="ml"><span><b>Duração:</b> ${P.duracao?e(P.duracao)+' min':'______________'}</span><span><b>Data:</b> ${dt}</span></div>
+<div class="ml"><span><b>Disciplina:</b> ${dis}</span></div></div></header>`
+ +box('Objetivos:',lines(P.objetivos,4))+box('Conteúdos:',lines(P.conteudos,4))
+ +box('Metodologia:',mt,'g')
+ +`<div class="tc">${box('Recursos:',lines(P.recursos,3))}${box('Avaliação:',lines(P.avaliacao,3))}</div>`
+ +box('Referências:',lines(P.referencias,2));
+ fit();
+}
+function fit(){
+ const s=$('#sheet'),w=$('#warn');let k=1;
+ const over=()=>s.scrollHeight>s.clientHeight+1;
+ s.style.setProperty('--k',1);
+ while(over()&&k>.6){k=Math.round((k-.05)*100)/100;s.style.setProperty('--k',k)}
+ const bad=over()&&s.clientHeight>0;
+ w.className=bad?'on bad':k<1?'on':'';
+ w.textContent=bad?'⚠ O conteúdo não cabe em uma folha. Reduza textos ou etapas.':k<1?`Fonte reduzida para ${Math.round(k*100)}% para caber na folha.`:'';
+}
+function total(){
+ const t=P.steps.reduce((a,s)=>a+(+s.d||0),0),d=+P.duracao||0,el=$('#sum');
+ if(!P.steps.length){el.textContent='';return}
+ let m=`Soma das etapas: ${t} min`;let ok=true;
+ if(d){m+=` de ${d} min`;if(t>d){m+=` — passou ${t-d} min`;ok=false}else if(t<d){m+=` — faltam ${d-t} min`;ok=false}else m+=' ✓'}
+ el.textContent=m;el.className=ok?'':'w';
+}
+function upd(){sheet();total();save();const o=$(`#planSel option[value="${P.id}"]`);if(o)o.textContent=label(P);$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===P.paper))}
+
+document.addEventListener('input',ev=>{
+ const t=ev.target;
+ if(t.dataset.k){P[t.dataset.k]=t.value;upd()}
+ else if(t.dataset.c){db.cfg[t.dataset.c]=t.value;chips('#turmas',db.cfg.turmas,'turmas');chips('#discs',db.cfg.disciplinas,'disciplinas');upd()}
+ else if(t.dataset.si){P.steps[+t.dataset.si][t.dataset.sf]=t.value;upd()}
+ else if(t.dataset.bq){bq[t.dataset.bq]=t.value;bankItems(t.dataset.bq)}
+});
+document.addEventListener('click',ev=>{
+ const a=ev.target.closest('[data-a]');
+ if(a){const i=+a.dataset.i,s=P.steps;
+  if(a.dataset.a==='rm')s.splice(i,1);
+  else{const j=i+(a.dataset.a==='up'?-1:1);[s[i],s[j]]=[s[j],s[i]]}
+  steps();upd();return}
+ const d=ev.target.closest('[data-add]');
+ if(d){const k=d.dataset.add,v=d.dataset.v,c=P[k].trim();
+  if(!c)P[k]=v;else if(!c.toLowerCase().includes(v.toLowerCase()))P[k]=c+(k==='recursos'?'; ':'\n')+v;
+  $(`[data-k=${k}]`).value=P[k];upd();return}
+ const p=ev.target.closest('.seg button');
+ if(p){P.paper=p.dataset.p;upd()}
+});
+$('#selP').onchange=practSel;
+$('#bAdd').onclick=()=>{
+ let t=$('#selP').value;
+ if(t==='__c'){t=$('#custom').value.trim();if(!t){$('#custom').focus();return}
+  if(!db.cfg.custom.includes(t))db.cfg.custom.push(t);$('#custom').value='';practSel();$('#selP').value=t}
+ P.steps.push({t,d:$('#addMin').value,x:''});$('#addMin').value='';steps();upd();
+};
+$('#custom').onkeydown=$('#addMin').onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();$('#bAdd').click()}};
+$('#model').onchange=ev=>{
+ const m=MODELS[ev.target.value];
+ if(m&&(!P.steps.length||confirm('Substituir as etapas atuais pelo modelo?'))){
+  P.steps=m.map(([t,d])=>({t,d,x:''}));if(!P.duracao)P.duracao=String(m.reduce((a,x)=>a+x[1],0));fill()}
+ ev.target.value='';
+};
+$('#bClrCustom').onclick=()=>{if(confirm('Apagar todas as práticas salvas em “Minhas práticas”?')){db.cfg.custom=[];practSel();save()}};
+$('#planSel').onchange=ev=>{db.cur=ev.target.value;P=db.plans[db.cur];fill()};
+$('#bNew').onclick=()=>{P=blank(P);db.plans[P.id]=P;db.cur=P.id;fill();$('#tabs').offsetParent||0;document.body.dataset.v='edit'};
+$('#bDup').onclick=()=>{const c=JSON.parse(JSON.stringify(P));c.id=blank().id;c.title=label(P)+' (cópia)';c.status='Planejado';db.plans[c.id]=c;db.cur=c.id;P=c;fill()};
+$('#bDel').onclick=()=>{
+ if(!confirm(`Excluir o plano “${label(P)}”? Isso não pode ser desfeito.`))return;
+ delete db.plans[P.id];
+ if(!Object.keys(db.plans).length){const b=blank(P);db.plans[b.id]=b}
+ db.cur=Object.keys(db.plans)[0];P=db.plans[db.cur];fill();
+};
+$('#bExp').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,1)],{type:'application/json'}));
+ a.download='planos-de-aula-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);
+};
+$('#bDoc').onclick=()=>{
+ sheet();
+ const css='body{font-family:"Century Gothic",Arial,sans-serif;font-size:10pt;line-height:1.35}.bx{border:1.5pt solid #000;margin-bottom:6pt}.bn{background:#0B5373;color:#fff;text-align:center;font-weight:bold;font-size:14pt}.bh{background:#82BDDC;font-weight:bold;padding:2pt 6pt;border-bottom:1.5pt solid #000}.bc{padding:3pt 6pt}.ln{border-bottom:1px solid #888;height:16pt}.ft{white-space:pre-wrap}.mr{margin:0 0 3pt 14pt;text-indent:-14pt}';
+ const h=$('#sheet').innerHTML.replace(/<\/span><span>/g,'</span>&emsp;&emsp;<span>');
+ const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page{size:${P.paper==='a4'?'21cm 29.7cm':'17.6cm 25cm'};margin:1.5cm}${css}</style></head><body>${h}</body></html>`;
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff',html],{type:'application/msword'}));
+ a.download=(label(P).replace(/[^\wÀ-ÿ -]+/g,'').trim()||'plano-de-aula')+'.doc';a.click();URL.revokeObjectURL(a.href);
+};
+/* Currículo PCA Itapipoca 2026 – 5º ano (Língua Portuguesa e Matemática) */
+const CL={MA:'Matemática',LP:'Língua Portuguesa'},DM={MA:/matem/i,LP:/portugu/i};
+let hb={mode:'manual',u:'',o:''};
+const hEsp=b=>b[4].split(/;\s*/).filter(Boolean);
+const hComps=()=>{const ds=P.disciplinas.join(' ');return Object.keys(DM).filter(k=>DM[k].test(ds))};
+const hRows=()=>{const[c,u]=hb.u.split('|');return PCA.filter(b=>b[1]===c&&b[2]===u&&b[3]===hb.o)};
+function habUI(){
+ hb.u='';hb.o='';
+ $('#hab').innerHTML=`<div class="seg2"><button data-hm="manual">Digitar manualmente</button><button data-hm="pca">Inserir da PCA</button></div><div id="hPan" class="bkl"><div class="hnote" id="hNote"></div><label class="f">Unidade temática<select id="hU"></select></label><label class="f">Objeto de conhecimento<select id="hO"></select></label><div id="hE"></div></div>`;
+ hMode();hRefresh();
+}
+function hMode(){$$('[data-hm]').forEach(b=>b.classList.toggle('on',b.dataset.hm===hb.mode));$('#hPan').style.display=hb.mode==='pca'?'flex':'none'}
+function hRefresh(){
+ const cs=hComps(),sU=$('#hU'),sO=$('#hO');
+ $('#hNote').textContent=cs.length?'':(P.disciplinas.length?'A PCA carregada cobre só Português e Matemática do 5º ano. Marque uma dessas disciplinas em Identificação.':'Marque a disciplina em Identificação para ver as unidades temáticas.');
+ sU.innerHTML='<option value="">Escolha a unidade temática…</option>'+cs.map(c=>`<optgroup label="${CL[c]}">${[...new Set(PCA.filter(b=>b[1]===c).map(b=>b[2]))].map(u=>`<option value="${c}|${e(u)}">${e(u)}</option>`).join('')}</optgroup>`).join('');
+ if([...sU.options].some(o=>o.value===hb.u))sU.value=hb.u;else{hb.u='';hb.o=''}
+ let os=[];
+ if(hb.u){const[c,u]=hb.u.split('|');os=[...new Set(PCA.filter(b=>b[1]===c&&b[2]===u).map(b=>b[3]))]}
+ sO.innerHTML='<option value="">Escolha o objeto de conhecimento…</option>'+os.map(o=>`<option value="${e(o)}">${e(o)}</option>`).join('');
+ sO.disabled=!hb.u;
+ if(os.includes(hb.o))sO.value=hb.o;else hb.o='';
+ hE();
+}
+function hE(){
+ const el=$('#hE'),rs=hb.o?hRows():[];
+ if(!rs.length){el.innerHTML='';return}
+ el.innerHTML='<div class="hnote">Objetivos específicos (marque os que quer usar):</div>'+rs.map(r=>`<div class="hdet"><div class="hnote"><b>${r[0]}</b> — ${e(r[5])}</div>${hEsp(r).map((t,k)=>`<label class="hc"><input type="checkbox" data-hr="${r[0]}" value="${k}"><span>${e(t)}</span></label>`).join('')}</div>`).join('')+'<button class="pri" id="hAdd">Adicionar ao plano</button>';
+}
+function addLines(k,a){
+ a.forEach(t=>{const c=P[k].trim();if(!c.split('\n').map(x=>x.trim()).includes(t.trim()))P[k]=c?c+'\n'+t:t});
+ $(`[data-k=${k}]`).value=P[k];
+}
+function addObj(a,code){
+ let L=P.objetivos.split('\n');if(L.length===1&&!L[0].trim())L=[];
+ const add=a.filter(t=>!L.some(x=>x.trim()===t.trim())),ci=L.findIndex(x=>x.trim()===code);
+ if(ci>=0)L.splice(ci,0,...add);else if(add.length)L.push(...add,code);
+ P.objetivos=L.join('\n');
+}
+function addRef(t){
+ const c=P.referencias.trim();
+ if(!c.split('\n').map(x=>x.trim()).includes(t))P.referencias=c?c+'\n'+t:t;
+ $('[data-k=referencias]').value=P.referencias;upd();
+}
+function refChips(){
+ $('#refChips').innerHTML=db.cfg.refs.map((r,i)=>`<button class="chip" data-ref="${i}">+ ${e(r.n)}</button>${r.c?`<button class="chip" data-refdel="${i}" aria-label="Remover ${e(r.n)}">×</button>`:''}`).join('');
+}
+document.addEventListener('change',ev=>{
+ const t=ev.target;
+ if(t.id==='hU'){hb.u=t.value;hb.o='';hRefresh()}
+ else if(t.id==='hO'){hb.o=t.value;hE()}
+});
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.hm){hb.mode=d.hm;hMode()}
+ else if(b.id==='hAdd'){
+  addLines('conteudos',[hb.o]);
+  hRows().forEach(r=>{const es=hEsp(r),a=[...$$(`[data-hr="${r[0]}"]:checked`)].map(x=>es[+x.value]);if(a.length)addObj(a,r[0])});
+  $('[data-k=objetivos]').value=P.objetivos;
+  hE();upd();$('#hNote').textContent='✓ Adicionado ao plano';
+ }
+ else if(d.ref!==undefined)addRef(db.cfg.refs[+d.ref].t);
+ else if(d.refdel!==undefined){if(confirm('Remover esta opção de referência?')){db.cfg.refs.splice(+d.refdel,1);refChips();save()}}
+ else if(b.id==='refAdd'){
+  const v=$('#refNew').value.trim();if(!v)return;
+  const nm=v.replace(/\*\*/g,'');if(!db.cfg.refs.some(r=>r.t===v))db.cfg.refs.push({n:nm.length>26?nm.slice(0,25)+'…':nm,t:v,c:1});
+  $('#refNew').value='';refChips();addRef(v);save();
+ }
+});
+/* Limpar seção, acordeão e negrito nas referências */
+const SEC={ident:['title','escola','professor','bimestre','turmas','turmaExtra','data','duracao','disciplinas'],meto:['steps','nota'],obj:['objetivos','conteudos','habilidades'],rec:['recursos','avaliacao','referencias']};
+$('#bClr').onclick=()=>{
+ const v=$('#clrSel').value,nm=$('#clrSel').selectedOptions[0].textContent;
+ if(!confirm(`Limpar “${nm}”? Isso apaga o que você escreveu e não pode ser desfeito.`))return;
+ const b=blank();
+ (v==='all'?Object.values(SEC).flat():SEC[v]).forEach(k=>P[k]=b[k]);
+ fill();
+};
+document.addEventListener('toggle',ev=>{
+ const d=ev.target;
+ if(d.tagName==='DETAILS'&&d.open&&d.parentElement.id==='form'){
+  $$('#form>details').forEach(x=>{if(x!==d)x.open=false});
+  setTimeout(()=>d.scrollIntoView({block:'nearest'}),0);
+ }
+},true);
+let rfEl=null;
+document.addEventListener('focusin',ev=>{const t=ev.target;if(t.id==='refNew'||t.dataset.k==='referencias')rfEl=t});
+$('#refBold').onclick=()=>{
+ const t=rfEl||$('[data-k=referencias]'),a=t.selectionStart,b=t.selectionEnd;
+ if(a===b)return;
+ t.value=t.value.slice(0,a)+'**'+t.value.slice(a,b)+'**'+t.value.slice(b);
+ if(t.dataset.k==='referencias'){P.referencias=t.value;upd()}
+};
+/* Banco de objetivos e conteúdos */
+const BK=['objetivos','conteudos'];let bo={},bq={};
+function bankItems(k){
+ const q=(bq[k]||'').toLowerCase(),L=db.cfg.bank[k];
+ const r=L.map((b,i)=>[b,i]).filter(([b])=>!q||(b.t+' '+b.d.join(' ')).toLowerCase().includes(q));
+ $('#bi-'+k).innerHTML=r.map(([b,i])=>`<div class="bi"><div><span>${e(b.t)}</span>${b.d.length?`<small>${e(b.d.join(', '))}</small>`:''}</div><button data-bg="ins" data-bi="${k}:${i}">Inserir</button><button class="red" data-bg="del" data-bi="${k}:${i}" aria-label="Apagar do banco">×</button></div>`).join('')
+  ||`<div class="empty">${L.length?'Nada encontrado.':'Banco vazio. Escreva acima e toque em “Salvar no banco”.'}</div>`;
+ $('#bn-'+k).textContent=`Banco (${L.length})`;
+}
+function banks(){
+ BK.forEach(k=>{
+  $(`[data-b=${k}]`).innerHTML=`<div class="bkr"><button data-bs="${k}">+ Salvar no banco</button><button id="bn-${k}" data-bt="${k}"></button></div><div class="bkl" id="bl-${k}" style="display:${bo[k]?'flex':'none'}"><input type="text" data-bq="${k}" placeholder="Buscar no banco…" value="${e(bq[k]||'')}"><div class="bit" id="bi-${k}"></div></div>`;
+  bankItems(k)});
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.bt){bo[d.bt]=!bo[d.bt];$('#bl-'+d.bt).style.display=bo[d.bt]?'flex':'none'}
+ else if(d.bs){
+  const k=d.bs,L=db.cfg.bank[k],old=b.textContent;
+  const ts=P[k].split('\n').map(x=>x.trim()).filter(Boolean);
+  ts.forEach(t=>{const o=L.find(x=>x.t.toLowerCase()===t.toLowerCase());
+   if(o)P.disciplinas.forEach(x=>{if(!o.d.includes(x))o.d.push(x)});else L.push({t,d:[...P.disciplinas]})});
+  b.textContent=ts.length?'✓ Salvo no banco':'Escreva algo antes';
+  setTimeout(()=>b.textContent=old,1600);
+  bankItems(k);save();
+ }
+ else if(d.bg){
+  const[k,i]=d.bi.split(':'),L=db.cfg.bank[k];
+  if(d.bg==='ins'){
+   const t=L[+i].t,c=P[k].trim();
+   if(!c.split('\n').map(x=>x.trim()).includes(t))P[k]=c?c+'\n'+t:t;
+   $(`[data-k=${k}]`).value=P[k];upd();
+  }else if(confirm('Apagar este item do banco?')){L.splice(+i,1);bankItems(k);save()}
+ }
+});
+let dg=null;
+document.addEventListener('pointerdown',ev=>{
+ const g=ev.target.closest('.grip');if(!g)return;
+ ev.preventDefault();dg=g.closest('.st');dg.classList.add('drag');g.setPointerCapture(ev.pointerId);
+});
+document.addEventListener('pointermove',ev=>{
+ if(!dg)return;
+ const t=document.elementFromPoint(ev.clientX,ev.clientY),o=t&&t.closest('.st');
+ if(o&&o!==dg){const r=o.getBoundingClientRect();o.parentNode.insertBefore(dg,ev.clientY<r.top+r.height/2?o:o.nextSibling)}
+});
+const dropStep=()=>{
+ if(!dg)return;
+ const n=[...$$('#steps .st')].map(x=>P.steps[+x.dataset.oi]);
+ dg=null;P.steps=n;steps();upd();
+};
+document.addEventListener('pointerup',dropStep);
+document.addEventListener('pointercancel',dropStep);
+$('#bImp').onclick=()=>$('#fImp').click();
+$('#fImp').onchange=ev=>{
+ const f=ev.target.files[0];if(!f)return;
+ f.text().then(t=>{
+  const x=JSON.parse(t);if(!x.plans)throw 0;
+  Object.values(x.plans).forEach(p=>{const n={...blank(),...p};if(db.plans[n.id])n.id=blank().id;db.plans[n.id]=n});
+  (x.cfg&&x.cfg.custom||[]).forEach(c=>{if(!db.cfg.custom.includes(c))db.cfg.custom.push(c)});
+  ['objetivos','conteudos'].forEach(k=>((x.cfg&&x.cfg.bank&&x.cfg.bank[k])||[]).forEach(b=>{if(!db.cfg.bank[k].some(o=>o.t.toLowerCase()===b.t.toLowerCase()))db.cfg.bank[k].push({t:b.t,d:b.d||[]})}));
+  fill();alert('Planos importados.');
+ }).catch(()=>alert('Arquivo inválido. Use um .json exportado por este sistema.'));
+ ev.target.value='';
+};
+function doPrint(){
+ let s=$('#pgsz');if(!s){s=document.createElement('style');s.id='pgsz';document.head.append(s)}
+ s.textContent=`@page{size:${P.paper==='a4'?'A4':'B5'} portrait;margin:0}`;
+ sheet();window.print();
+}
+$('#bPrint').onclick=$('#bPrint2').onclick=doPrint;
+$$('#tabs [data-v]').forEach(b=>b.onclick=()=>{
+ document.body.dataset.v=b.dataset.v;
+ $$('#tabs [data-v]').forEach(x=>x.classList.toggle('on',x===b));
+ if(b.dataset.v==='sheet')sheet();
+});
+fill();
+})().catch(x=>{console.error(x);alert('Não foi possível abrir os planos de aula.')});
+</script>
+</body>
+</html>
